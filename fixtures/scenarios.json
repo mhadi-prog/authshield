@@ -1,0 +1,493 @@
+{
+ "description": "Sanitised, synthetic sign-in scenarios. Labels are author judgement of intent, written from the policy, not from engine output. No real users, IPs or credentials.",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "B01",
+   "label": "benign",
+   "description": "Usual laptop, usual network, afternoon",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": false,
+    "recentFailures": 0,
+    "hour": 14,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": true,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "B02",
+   "label": "benign",
+   "description": "Usual laptop, evening (22:00, inside usual hours)",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": false,
+    "recentFailures": 0,
+    "hour": 22,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": true,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "B03",
+   "label": "benign",
+   "description": "Usual device, one typo before success",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": false,
+    "recentFailures": 1,
+    "hour": 14,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": true,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "B04",
+   "label": "benign",
+   "description": "Usual device, two typos before success",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": false,
+    "recentFailures": 2,
+    "hour": 14,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": true,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "B05",
+   "label": "benign",
+   "description": "Brand-new account, first ever sign-in (no history)",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": false,
+    "recentFailures": 0,
+    "hour": 14,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "B06",
+   "label": "benign",
+   "description": "Usual device on a new home network (new /24)",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": true,
+    "recentFailures": 0,
+    "hour": 14,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": true,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "B07",
+   "label": "benign",
+   "description": "Known but not yet trusted device, usual network",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": false,
+    "recentFailures": 0,
+    "hour": 14,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "B08",
+   "label": "benign",
+   "description": "Trusted device, late-night shift (01:00)",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": false,
+    "recentFailures": 0,
+    "hour": 1,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": true,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "B09",
+   "label": "benign",
+   "description": "Trusted device, user changing recovery codes (sensitive action)",
+   "signals": {
+    "context": "sensitive_action",
+    "newDevice": false,
+    "newIpRange": false,
+    "recentFailures": 0,
+    "hour": 14,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": true,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "B10",
+   "label": "benign",
+   "description": "Usual device, 5 quick attempts from office NAT (not more than 5)",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": false,
+    "recentFailures": 0,
+    "hour": 14,
+    "attemptsLastMinute": 5,
+    "usedRecoveryCode": false,
+    "trustedDevice": true,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "B11",
+   "label": "benign",
+   "description": "Legitimate user on a new phone, usual network",
+   "signals": {
+    "context": "login",
+    "newDevice": true,
+    "newIpRange": false,
+    "recentFailures": 0,
+    "hour": 14,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   },
+   "note": "expected friction: new device is a real signal"
+  },
+  {
+   "id": "B12",
+   "label": "benign",
+   "description": "Legitimate user on a new phone while travelling (new network, 03:00)",
+   "signals": {
+    "context": "login",
+    "newDevice": true,
+    "newIpRange": true,
+    "recentFailures": 0,
+    "hour": 3,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   },
+   "note": "expected false positive"
+  },
+  {
+   "id": "B13",
+   "label": "benign",
+   "description": "Legitimate user back from holiday, new laptop, new network",
+   "signals": {
+    "context": "login",
+    "newDevice": true,
+    "newIpRange": true,
+    "recentFailures": 0,
+    "hour": 14,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   },
+   "note": "expected false positive"
+  },
+  {
+   "id": "B14",
+   "label": "benign",
+   "description": "Sensitive action from known but untrusted device",
+   "signals": {
+    "context": "sensitive_action",
+    "newDevice": false,
+    "newIpRange": false,
+    "recentFailures": 0,
+    "hour": 14,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   },
+   "note": "expected step-up by design"
+  },
+  {
+   "id": "A01",
+   "label": "adverse",
+   "description": "Credential stuffing: new device, new network, many failures",
+   "signals": {
+    "context": "login",
+    "newDevice": true,
+    "newIpRange": true,
+    "recentFailures": 6,
+    "hour": 14,
+    "attemptsLastMinute": 12,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "A02",
+   "label": "adverse",
+   "description": "Stolen password used from a new device",
+   "signals": {
+    "context": "login",
+    "newDevice": true,
+    "newIpRange": false,
+    "recentFailures": 0,
+    "hour": 14,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "A03",
+   "label": "adverse",
+   "description": "Stolen password, new device and network at 03:00",
+   "signals": {
+    "context": "login",
+    "newDevice": true,
+    "newIpRange": true,
+    "recentFailures": 0,
+    "hour": 3,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "A04",
+   "label": "adverse",
+   "description": "Brute force on a known device: 8 failures, rapid retries",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": false,
+    "recentFailures": 8,
+    "hour": 14,
+    "attemptsLastMinute": 9,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "A05",
+   "label": "adverse",
+   "description": "Brute force from new network, known device",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": true,
+    "recentFailures": 4,
+    "hour": 14,
+    "attemptsLastMinute": 7,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "A06",
+   "label": "adverse",
+   "description": "Attacker with a recovery code from a new device",
+   "signals": {
+    "context": "login",
+    "newDevice": true,
+    "newIpRange": false,
+    "recentFailures": 0,
+    "hour": 14,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": true,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "A07",
+   "label": "adverse",
+   "description": "Session hijack attempts a sensitive action from a new device",
+   "signals": {
+    "context": "sensitive_action",
+    "newDevice": true,
+    "newIpRange": false,
+    "recentFailures": 0,
+    "hour": 14,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "A08",
+   "label": "adverse",
+   "description": "Sensitive action at 02:00 from a new network",
+   "signals": {
+    "context": "sensitive_action",
+    "newDevice": false,
+    "newIpRange": true,
+    "recentFailures": 0,
+    "hour": 2,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "A09",
+   "label": "adverse",
+   "description": "Recovery code used from a new network at night",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": true,
+    "recentFailures": 0,
+    "hour": 4,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": true,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "A10",
+   "label": "adverse",
+   "description": "Slow credential guessing: 3 failures from a new device",
+   "signals": {
+    "context": "login",
+    "newDevice": true,
+    "newIpRange": false,
+    "recentFailures": 3,
+    "hour": 14,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "A11",
+   "label": "adverse",
+   "description": "Account takeover: everything unusual at once",
+   "signals": {
+    "context": "sensitive_action",
+    "newDevice": true,
+    "newIpRange": true,
+    "recentFailures": 5,
+    "hour": 3,
+    "attemptsLastMinute": 8,
+    "usedRecoveryCode": true,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "A12",
+   "label": "adverse",
+   "description": "Attacker at 05:30 on a new device only",
+   "signals": {
+    "context": "login",
+    "newDevice": true,
+    "newIpRange": false,
+    "recentFailures": 0,
+    "hour": 5,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "A13",
+   "label": "adverse",
+   "description": "Failure burst on a trusted device (device was stolen, password guessed)",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": true,
+    "recentFailures": 6,
+    "hour": 14,
+    "attemptsLastMinute": 8,
+    "usedRecoveryCode": false,
+    "trustedDevice": true,
+    "ipPrefix": "203.0.113.0/24"
+   }
+  },
+  {
+   "id": "A14",
+   "label": "adverse",
+   "description": "Subtle: only a recovery code, known device, usual hours",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": false,
+    "recentFailures": 0,
+    "hour": 14,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": true,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   },
+   "note": "expected false negative: 20 is below the medium threshold of 30"
+  },
+  {
+   "id": "A15",
+   "label": "adverse",
+   "description": "Subtle: only rapid retries from a known device",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": false,
+    "recentFailures": 0,
+    "hour": 14,
+    "attemptsLastMinute": 9,
+    "usedRecoveryCode": false,
+    "trustedDevice": false,
+    "ipPrefix": "203.0.113.0/24"
+   },
+   "note": "expected false negative: 20 is below 30"
+  },
+  {
+   "id": "A16",
+   "label": "adverse",
+   "description": "Subtle: only a new network at night on a trusted device",
+   "signals": {
+    "context": "login",
+    "newDevice": false,
+    "newIpRange": true,
+    "recentFailures": 0,
+    "hour": 2,
+    "attemptsLastMinute": 1,
+    "usedRecoveryCode": false,
+    "trustedDevice": true,
+    "ipPrefix": "203.0.113.0/24"
+   },
+   "note": "expected false negative: 15+10-20 = 5"
+  }
+ ]
+}

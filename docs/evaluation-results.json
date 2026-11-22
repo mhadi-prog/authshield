@@ -1,0 +1,522 @@
+{
+ "generated_at": "2026-11-14T09:32:16.674Z",
+ "engine_version": "1.0.0",
+ "thresholds": {
+  "medium": 30,
+  "high": 60,
+  "critical": 85
+ },
+ "weights": {
+  "R1_NEW_DEVICE": 30,
+  "R2_NEW_IP_RANGE": 15,
+  "R3_RECENT_FAILURES": 25,
+  "R4_UNUSUAL_HOUR": 10,
+  "R5_RAPID_RETRY": 20,
+  "R6_RECOVERY_CODE_USED": 20,
+  "R7_SENSITIVE_ACTION": 30,
+  "R8_TRUSTED_DEVICE": -20
+ },
+ "quality": {
+  "scenarios": 30,
+  "adverse": 16,
+  "benign": 14,
+  "true_positives": 13,
+  "false_negatives": 3,
+  "false_positives": 4,
+  "true_negatives": 10,
+  "detection_rate_pct": 81.3,
+  "false_negative_rate_pct": 18.8,
+  "false_positive_rate_pct": 28.6,
+  "precision_pct": 76.5,
+  "accuracy_pct": 76.7,
+  "blocked_adverse": 2
+ },
+ "coverage": {
+  "rules_total": 8,
+  "rules_exercised": 8,
+  "rules_not_exercised": [],
+  "rule_coverage_pct": 100,
+  "levels_reached": [
+   "critical",
+   "high",
+   "low",
+   "medium"
+  ],
+  "threshold_boundaries_checked": [
+   {
+    "score": 29,
+    "expected": "low",
+    "got": "low",
+    "ok": true
+   },
+   {
+    "score": 30,
+    "expected": "medium",
+    "got": "medium",
+    "ok": true
+   },
+   {
+    "score": 59,
+    "expected": "medium",
+    "got": "medium",
+    "ok": true
+   },
+   {
+    "score": 60,
+    "expected": "high",
+    "got": "high",
+    "ok": true
+   },
+   {
+    "score": 84,
+    "expected": "high",
+    "got": "high",
+    "ok": true
+   },
+   {
+    "score": 85,
+    "expected": "critical",
+    "got": "critical",
+    "ok": true
+   }
+  ],
+  "boundaries_ok": true
+ },
+ "latency": {
+  "runs": 20000,
+  "unit": "microseconds",
+  "p50": 1.3,
+  "p95": 2.12,
+  "p99": 3.64,
+  "max": 4213.95,
+  "mean": 2.07
+ },
+ "end_to_end_login": {
+  "runs": 30,
+  "unit": "milliseconds",
+  "p50": 129.3,
+  "p95": 148.4,
+  "max": 150.7
+ },
+ "scenarios": [
+  {
+   "id": "B01",
+   "label": "benign",
+   "desc": "Usual laptop, usual network, afternoon",
+   "note": "",
+   "score": 0,
+   "level": "low",
+   "action": "allow",
+   "rules": [
+    "R8_TRUSTED_DEVICE"
+   ],
+   "flagged": false
+  },
+  {
+   "id": "B02",
+   "label": "benign",
+   "desc": "Usual laptop, evening (22:00, inside usual hours)",
+   "note": "",
+   "score": 0,
+   "level": "low",
+   "action": "allow",
+   "rules": [
+    "R8_TRUSTED_DEVICE"
+   ],
+   "flagged": false
+  },
+  {
+   "id": "B03",
+   "label": "benign",
+   "desc": "Usual device, one typo before success",
+   "note": "",
+   "score": 0,
+   "level": "low",
+   "action": "allow",
+   "rules": [
+    "R8_TRUSTED_DEVICE"
+   ],
+   "flagged": false
+  },
+  {
+   "id": "B04",
+   "label": "benign",
+   "desc": "Usual device, two typos before success",
+   "note": "",
+   "score": 0,
+   "level": "low",
+   "action": "allow",
+   "rules": [
+    "R8_TRUSTED_DEVICE"
+   ],
+   "flagged": false
+  },
+  {
+   "id": "B05",
+   "label": "benign",
+   "desc": "Brand-new account, first ever sign-in (no history)",
+   "note": "",
+   "score": 0,
+   "level": "low",
+   "action": "allow",
+   "rules": [],
+   "flagged": false
+  },
+  {
+   "id": "B06",
+   "label": "benign",
+   "desc": "Usual device on a new home network (new /24)",
+   "note": "",
+   "score": 0,
+   "level": "low",
+   "action": "allow",
+   "rules": [
+    "R2_NEW_IP_RANGE",
+    "R8_TRUSTED_DEVICE"
+   ],
+   "flagged": false
+  },
+  {
+   "id": "B07",
+   "label": "benign",
+   "desc": "Known but not yet trusted device, usual network",
+   "note": "",
+   "score": 0,
+   "level": "low",
+   "action": "allow",
+   "rules": [],
+   "flagged": false
+  },
+  {
+   "id": "B08",
+   "label": "benign",
+   "desc": "Trusted device, late-night shift (01:00)",
+   "note": "",
+   "score": 0,
+   "level": "low",
+   "action": "allow",
+   "rules": [
+    "R4_UNUSUAL_HOUR",
+    "R8_TRUSTED_DEVICE"
+   ],
+   "flagged": false
+  },
+  {
+   "id": "B09",
+   "label": "benign",
+   "desc": "Trusted device, user changing recovery codes (sensitive action)",
+   "note": "",
+   "score": 10,
+   "level": "low",
+   "action": "allow",
+   "rules": [
+    "R7_SENSITIVE_ACTION",
+    "R8_TRUSTED_DEVICE"
+   ],
+   "flagged": false
+  },
+  {
+   "id": "B10",
+   "label": "benign",
+   "desc": "Usual device, 5 quick attempts from office NAT (not more than 5)",
+   "note": "",
+   "score": 0,
+   "level": "low",
+   "action": "allow",
+   "rules": [
+    "R8_TRUSTED_DEVICE"
+   ],
+   "flagged": false
+  },
+  {
+   "id": "B11",
+   "label": "benign",
+   "desc": "Legitimate user on a new phone, usual network",
+   "note": "expected friction: new device is a real signal",
+   "score": 30,
+   "level": "medium",
+   "action": "require_totp",
+   "rules": [
+    "R1_NEW_DEVICE"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "B12",
+   "label": "benign",
+   "desc": "Legitimate user on a new phone while travelling (new network, 03:00)",
+   "note": "expected false positive",
+   "score": 55,
+   "level": "medium",
+   "action": "require_totp",
+   "rules": [
+    "R1_NEW_DEVICE",
+    "R2_NEW_IP_RANGE",
+    "R4_UNUSUAL_HOUR"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "B13",
+   "label": "benign",
+   "desc": "Legitimate user back from holiday, new laptop, new network",
+   "note": "expected false positive",
+   "score": 45,
+   "level": "medium",
+   "action": "require_totp",
+   "rules": [
+    "R1_NEW_DEVICE",
+    "R2_NEW_IP_RANGE"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "B14",
+   "label": "benign",
+   "desc": "Sensitive action from known but untrusted device",
+   "note": "expected step-up by design",
+   "score": 30,
+   "level": "medium",
+   "action": "require_totp",
+   "rules": [
+    "R7_SENSITIVE_ACTION"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "A01",
+   "label": "adverse",
+   "desc": "Credential stuffing: new device, new network, many failures",
+   "note": "",
+   "score": 90,
+   "level": "critical",
+   "action": "deny",
+   "rules": [
+    "R1_NEW_DEVICE",
+    "R2_NEW_IP_RANGE",
+    "R3_RECENT_FAILURES",
+    "R5_RAPID_RETRY"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "A02",
+   "label": "adverse",
+   "desc": "Stolen password used from a new device",
+   "note": "",
+   "score": 30,
+   "level": "medium",
+   "action": "require_totp",
+   "rules": [
+    "R1_NEW_DEVICE"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "A03",
+   "label": "adverse",
+   "desc": "Stolen password, new device and network at 03:00",
+   "note": "",
+   "score": 55,
+   "level": "medium",
+   "action": "require_totp",
+   "rules": [
+    "R1_NEW_DEVICE",
+    "R2_NEW_IP_RANGE",
+    "R4_UNUSUAL_HOUR"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "A04",
+   "label": "adverse",
+   "desc": "Brute force on a known device: 8 failures, rapid retries",
+   "note": "",
+   "score": 45,
+   "level": "medium",
+   "action": "require_totp",
+   "rules": [
+    "R3_RECENT_FAILURES",
+    "R5_RAPID_RETRY"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "A05",
+   "label": "adverse",
+   "desc": "Brute force from new network, known device",
+   "note": "",
+   "score": 60,
+   "level": "high",
+   "action": "step_up",
+   "rules": [
+    "R2_NEW_IP_RANGE",
+    "R3_RECENT_FAILURES",
+    "R5_RAPID_RETRY"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "A06",
+   "label": "adverse",
+   "desc": "Attacker with a recovery code from a new device",
+   "note": "",
+   "score": 50,
+   "level": "medium",
+   "action": "require_totp",
+   "rules": [
+    "R1_NEW_DEVICE",
+    "R6_RECOVERY_CODE_USED"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "A07",
+   "label": "adverse",
+   "desc": "Session hijack attempts a sensitive action from a new device",
+   "note": "",
+   "score": 60,
+   "level": "high",
+   "action": "step_up",
+   "rules": [
+    "R1_NEW_DEVICE",
+    "R7_SENSITIVE_ACTION"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "A08",
+   "label": "adverse",
+   "desc": "Sensitive action at 02:00 from a new network",
+   "note": "",
+   "score": 55,
+   "level": "medium",
+   "action": "require_totp",
+   "rules": [
+    "R2_NEW_IP_RANGE",
+    "R4_UNUSUAL_HOUR",
+    "R7_SENSITIVE_ACTION"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "A09",
+   "label": "adverse",
+   "desc": "Recovery code used from a new network at night",
+   "note": "",
+   "score": 45,
+   "level": "medium",
+   "action": "require_totp",
+   "rules": [
+    "R2_NEW_IP_RANGE",
+    "R4_UNUSUAL_HOUR",
+    "R6_RECOVERY_CODE_USED"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "A10",
+   "label": "adverse",
+   "desc": "Slow credential guessing: 3 failures from a new device",
+   "note": "",
+   "score": 55,
+   "level": "medium",
+   "action": "require_totp",
+   "rules": [
+    "R1_NEW_DEVICE",
+    "R3_RECENT_FAILURES"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "A11",
+   "label": "adverse",
+   "desc": "Account takeover: everything unusual at once",
+   "note": "",
+   "score": 100,
+   "level": "critical",
+   "action": "deny",
+   "rules": [
+    "R1_NEW_DEVICE",
+    "R2_NEW_IP_RANGE",
+    "R3_RECENT_FAILURES",
+    "R4_UNUSUAL_HOUR",
+    "R5_RAPID_RETRY",
+    "R6_RECOVERY_CODE_USED",
+    "R7_SENSITIVE_ACTION"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "A12",
+   "label": "adverse",
+   "desc": "Attacker at 05:30 on a new device only",
+   "note": "",
+   "score": 40,
+   "level": "medium",
+   "action": "require_totp",
+   "rules": [
+    "R1_NEW_DEVICE",
+    "R4_UNUSUAL_HOUR"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "A13",
+   "label": "adverse",
+   "desc": "Failure burst on a trusted device (device was stolen, password guessed)",
+   "note": "",
+   "score": 40,
+   "level": "medium",
+   "action": "require_totp",
+   "rules": [
+    "R2_NEW_IP_RANGE",
+    "R3_RECENT_FAILURES",
+    "R5_RAPID_RETRY",
+    "R8_TRUSTED_DEVICE"
+   ],
+   "flagged": true
+  },
+  {
+   "id": "A14",
+   "label": "adverse",
+   "desc": "Subtle: only a recovery code, known device, usual hours",
+   "note": "expected false negative: 20 is below the medium threshold of 30",
+   "score": 20,
+   "level": "low",
+   "action": "allow",
+   "rules": [
+    "R6_RECOVERY_CODE_USED"
+   ],
+   "flagged": false
+  },
+  {
+   "id": "A15",
+   "label": "adverse",
+   "desc": "Subtle: only rapid retries from a known device",
+   "note": "expected false negative: 20 is below 30",
+   "score": 20,
+   "level": "low",
+   "action": "allow",
+   "rules": [
+    "R5_RAPID_RETRY"
+   ],
+   "flagged": false
+  },
+  {
+   "id": "A16",
+   "label": "adverse",
+   "desc": "Subtle: only a new network at night on a trusted device",
+   "note": "expected false negative: 15+10-20 = 5",
+   "score": 5,
+   "level": "low",
+   "action": "allow",
+   "rules": [
+    "R2_NEW_IP_RANGE",
+    "R4_UNUSUAL_HOUR",
+    "R8_TRUSTED_DEVICE"
+   ],
+   "flagged": false
+  }
+ ]
+}
