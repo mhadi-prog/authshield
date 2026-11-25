@@ -1,0 +1,341 @@
+[
+ {
+  "id": "T1",
+  "requirement": "Spec test T1 / FR-1",
+  "name": "Credential attacks",
+  "input": "Wrong passwords, unknown user, SQL-injection text in the username, 5+ failures",
+  "expected": "Generic identical failure for wrong password and unknown user; injection is just a failed login; account locks after 5 failures and the right password is then refused; no password in audit log",
+  "evidence": [
+   "(T1 credential attacks) wrong password and unknown user",
+   "(T1 credential attacks) SQL injection",
+   "(T1 credential attacks) account locks",
+   "(T1 credential attacks) lockout expires",
+   "(T1 credential attacks) audit log never contains the password",
+   "register rejects oversized password",
+   "T1 passes with input, expected, actual and evidence recorded"
+  ],
+  "screenshots": []
+ },
+ {
+  "id": "T2",
+  "requirement": "Spec test T2 / FR-3",
+  "name": "Session fixation",
+  "input": "Attacker plants a session cookie before the victim signs in",
+  "expected": "Planted cookie is never accepted; a new session id is issued at login; old session revoked; only a hash of the token is stored",
+  "evidence": [
+   "T2 session fixation",
+   "success sets hardened cookies and a CSRF token",
+   "T2 passes with input, expected, actual and evidence recorded"
+  ],
+  "screenshots": []
+ },
+ {
+  "id": "T3",
+  "requirement": "Spec test T3 / FR-3",
+  "name": "CSRF",
+  "input": "State-changing requests with no / wrong CSRF token",
+  "expected": "403 CSRF_INVALID, nothing changes, event audited; correct token works",
+  "evidence": [
+   "T3 CSRF",
+   "TOTP enrolment requires the CSRF header",
+   "role changes need the CSRF token",
+   "admin writes still need the CSRF token",
+   "step-up requires CSRF",
+   "T3 passes with input, expected, actual and evidence recorded"
+  ],
+  "screenshots": []
+ },
+ {
+  "id": "T4",
+  "requirement": "Spec test T4 / FR-4",
+  "name": "Brute-force throttling",
+  "input": "More than the per-IP limit of login attempts in a minute; repeated TOTP and recovery-code guesses",
+  "expected": "429 beyond the limit and audited; guessing TOTP or recovery codes locks the account",
+  "evidence": [
+   "T4 brute-force throttling",
+   "guessing TOTP codes locks the account",
+   "recovery-code guessing counts toward lockout",
+   "R5: more than 5 attempts",
+   "T4 passes with input, expected, actual and evidence recorded"
+  ],
+  "screenshots": []
+ },
+ {
+  "id": "T5",
+  "requirement": "Spec test T5 / FR-2",
+  "name": "Recovery-code reuse",
+  "input": "Use the same recovery code twice; regenerate codes",
+  "expected": "Second use blocked, reported and audited; regenerate needs password + step-up and kills the old batch; codes never shown again",
+  "evidence": [
+   "T5 recovery codes a recovery code works once",
+   "T5 recovery codes status shows counts only",
+   "T5 recovery codes regenerate needs a step-up",
+   "secrets never reach the audit log",
+   "T5 passes with input, expected, actual and evidence recorded"
+  ],
+  "screenshots": []
+ },
+ {
+  "id": "T6",
+  "requirement": "Spec test T6 / FR-6",
+  "name": "Role-based access",
+  "input": "Anonymous, viewer and operator call admin endpoints and read other users' data",
+  "expected": "401 for anonymous, 403 for viewer/operator on every admin route, no data changes, every denial audited; users only see their own sessions, devices and decisions",
+  "evidence": [
+   "role access to /api/admin (T6) anonymous",
+   "role access to /api/admin (T6) operator and viewer get 403",
+   "self-registration can never produce an admin",
+   "role enforcement (used by T6 later)",
+   "role access: anonymous 401; operator and viewer 403",
+   "operator, viewer and anonymous cannot export the audit log",
+   "operator and viewer cannot list users or change roles",
+   "viewer gets summary fields only",
+   "users only ever see their own decisions",
+   "another user's session or device looks like it does not exist",
+   "T6 passes with input, expected, actual and evidence recorded"
+  ],
+  "screenshots": []
+ },
+ {
+  "id": "T-final",
+  "requirement": "Spec final test",
+  "name": "Restart, malformed and oversized input",
+  "input": "Server restart on a file database; malformed JSON; oversized body; bad filters; unknown ids",
+  "expected": "Data, devices and audit chain survive a restart; bad input gets 400/413/404 with stable codes and no stack trace; secrets stay out of logs",
+  "evidence": [
+   "after the server restarts",
+   "oversized body is rejected",
+   "malformed JSON is rejected",
+   "invalid filter level=severe",
+   "bad or unknown user ids give 400",
+   "unknown route returns a generic 404",
+   "T-final passes with input, expected, actual and evidence recorded"
+  ],
+  "screenshots": []
+ },
+ {
+  "id": "FR-1",
+  "requirement": "FR-1 Secure registration",
+  "name": "Registration validates input and cannot create privileged accounts",
+  "input": "Valid and invalid usernames, emails, passwords (short, oversized), duplicate username, extra fields such as role",
+  "expected": "Valid input creates an operator; invalid input is rejected with a stable code and only field names are logged; duplicates give a generic error; role cannot be chosen",
+  "evidence": [
+   "register creates an operator",
+   "register client cannot choose a role",
+   "register rejects short password",
+   "register rejects bad username",
+   "register rejects bad email",
+   "register rejects oversized password",
+   "register duplicate username gives the same generic error",
+   "self-registration can never produce an admin"
+  ],
+  "screenshots": []
+ },
+ {
+  "id": "FR-2",
+  "requirement": "FR-2 Password hashing",
+  "name": "Passwords stored only as argon2id hashes",
+  "input": "Register, then inspect the stored value; wrong password vs unknown user",
+  "expected": "Stored value is an argon2id hash, never the password; wrong password and unknown user look identical; passwords never reach logs",
+  "evidence": [
+   "register creates an operator, stores an argon2id hash",
+   "(T1 credential attacks) wrong password and unknown user are indistinguishable",
+   "(T1 credential attacks) audit log never contains the password",
+   "success sets hardened cookies and a CSRF token"
+  ],
+  "screenshots": []
+ },
+ {
+  "id": "FR-3",
+  "requirement": "FR-3 TOTP",
+  "name": "Authenticator-app enrolment and second-factor sign-in",
+  "input": "Enrol, confirm with a code, sign in, replay a code, disable",
+  "expected": "Secret stored encrypted and inactive until confirmed; password alone gives no session; a code works once; disabling needs password and code",
+  "evidence": [
+   "TOTP enrolment secret is stored encrypted",
+   "TOTP enrolment wrong confirmation code is refused",
+   "password alone no longer creates a session",
+   "a TOTP code cannot be used twice",
+   "correct code completes login with a hardened session cookie",
+   "forged, tampered and expired challenges are refused",
+   "disabling TOTP needs the password",
+   "enrolment returns a QR code image"
+  ],
+  "screenshots": [
+   "3-setup.png",
+   "6-mfa.png"
+  ]
+ },
+ {
+  "id": "FR-4",
+  "requirement": "FR-4 Recovery codes",
+  "name": "Single-use recovery codes",
+  "input": "Use a code twice; regenerate; read the status",
+  "expected": "Second use blocked and audited; regenerate kills the old batch; status shows counts only; codes never logged",
+  "evidence": [
+   "T5 recovery codes a recovery code works once",
+   "T5 recovery codes input is normalised",
+   "T5 recovery codes status shows counts only",
+   "T5 recovery codes regenerate needs a step-up",
+   "recovery codes have the right format and do not collide",
+   "secrets never reach the audit log"
+  ],
+  "screenshots": [
+   "4-codes.png"
+  ]
+ },
+ {
+  "id": "FR-5",
+  "requirement": "FR-5 Device and session view",
+  "name": "See and end sessions, forget devices",
+  "input": "List, end another session, forget a device",
+  "expected": "Lists show only own items; ending/forgetting works, needs CSRF, is audited; other users' ids look nonexistent",
+  "evidence": [
+   "lists the active sessions and devices",
+   "revoking another session ends it",
+   "forgetting a device removes it",
+   "revoked, expired and idle sessions are not listed"
+  ],
+  "screenshots": [
+   "8-devices.png"
+  ]
+ },
+ {
+  "id": "FR-6",
+  "requirement": "FR-6 Risk scoring",
+  "name": "Explainable rule-based risk score driving the login",
+  "input": "Signals for a sign-in; medium, high and critical decisions",
+  "expected": "Score = sum of fired weights, clamped; each rule carries evidence; thresholds map to levels exactly; every decision stores rules, thresholds and versions; the score drives the response",
+  "evidence": [
+   "the worked example from docs/schemas.md",
+   "every rule fires on its own with the documented weight",
+   "score is clamped to 0-100",
+   "threshold boundary: score 29",
+   "threshold boundary: score 30",
+   "threshold boundary: score 59",
+   "threshold boundary: score 60",
+   "threshold boundary: score 84",
+   "threshold boundary: score 85",
+   "every decision is stored with rules",
+   "high risk and no TOTP: login is blocked",
+   "critical risk: blocked, account locked",
+   "nothing about the score is revealed before the second factor"
+  ],
+  "screenshots": [
+   "7-overview-mfa.png",
+   "21-compare.png"
+  ]
+ },
+ {
+  "id": "FR-7",
+  "requirement": "FR-7 Step-up authentication",
+  "name": "Sensitive actions need a fresh second factor",
+  "input": "Regenerate recovery codes without and with step-up; replay; expiry",
+  "expected": "Denied without a fresh step-up (audited); wrong password or code refused; code cannot be reused; step-up expires; users without TOTP are refused",
+  "evidence": [
+   "regenerating recovery codes needs a step-up",
+   "step-up rejects a wrong password and a wrong code",
+   "a step-up expires",
+   "a TOTP code cannot be reused for step-up",
+   "step-up requires CSRF",
+   "a sensitive action by a user without TOTP is refused",
+   "critical risk on a sensitive action is denied",
+   "a trusted device scores low on a sensitive action"
+  ],
+  "screenshots": []
+ },
+ {
+  "id": "IR-1",
+  "requirement": "Implementation: audit log",
+  "name": "Tamper-evident audit log with export",
+  "input": "Tamper with a row; export the log",
+  "expected": "UPDATE/DELETE blocked; tampering detected by the chain check; export is sanitised, carries a digest and is itself audited",
+  "evidence": [
+   "UPDATE and DELETE are blocked by triggers",
+   "tampering (with triggers removed) is detected",
+   "verify reports a valid chain, and detects tampering",
+   "secrets are redacted from details",
+   "admin gets a sanitised report with the chain check",
+   "JSON report carries the digest",
+   "the report contains no email"
+  ],
+  "screenshots": [
+   "12-admin-Auditlog.png",
+   "23-audit-export.png"
+  ]
+ },
+ {
+  "id": "IR-2",
+  "requirement": "Implementation: administration",
+  "name": "Admin tunes rules, manages roles, unlocks accounts",
+  "input": "Change a weight / threshold / role, unlock a user, simulate a scenario",
+  "expected": "Every change needs explicit confirmation, bumps the config version and is audited with old and new values; simulator stores nothing; admin cannot demote self",
+  "evidence": [
+   "admin edits one weight",
+   "moving a threshold changes what the same score means",
+   "changing a role requires explicit confirmation",
+   "config changes require explicit confirmation too",
+   "role change is audited with old and new role",
+   "an admin cannot change their own role",
+   "unlock clears a lockout",
+   "simulator reproduces the worked example and stores nothing",
+   "config validation rejects unknown key"
+  ],
+  "screenshots": [
+   "11-admin-rules.png",
+   "22-users.png"
+  ]
+ },
+ {
+  "id": "IR-3",
+  "requirement": "Implementation: history, comparison, report export",
+  "name": "Filter, compare and export decision history",
+  "input": "Filter by level/date, export JSON and CSV",
+  "expected": "Own history only, validated filters, viewers get summaries; export has a digest matching the audit event; spreadsheet formulas are neutralised",
+  "evidence": [
+   "level filter, total count and paging",
+   "date filter",
+   "CSV cells that start like a spreadsheet formula",
+   "CSV export has a header",
+   "viewer export is summary only",
+   "export honours filters",
+   "the digest changes when any exported row changes"
+  ],
+  "screenshots": [
+   "20-history.png",
+   "21-compare.png",
+   "24-viewer-compare.png"
+  ]
+ },
+ {
+  "id": "EV-1",
+  "requirement": "Evaluation (rule-based project)",
+  "name": "Coverage, false positives, false negatives, latency",
+  "input": "30 synthetic scenarios (16 adverse, 14 benign) and 20 000 timed runs",
+  "expected": "All 8 rules and all 4 levels covered; misses and false alarms are exactly the documented ones; scoring p95 < 1 ms",
+  "evidence": [
+   "coverage: every rule fires",
+   "false negatives are exactly the documented weak spots",
+   "false positives are exactly the documented friction cases",
+   "decision latency: scoring takes well under a millisecond"
+  ],
+  "screenshots": []
+ },
+ {
+  "id": "SEC-1",
+  "requirement": "Zero critical defects: injection, secret exposure, authorization, unsafe files",
+  "name": "Defect classes checked",
+  "input": "SQL injection text in login and filters; secrets in logs and exports; role bypass; CSV injection; no file upload exists",
+  "expected": "All rejected or neutralised; nothing sensitive in audit log or exports; file handling N/A (no uploads, static files served only from public/)",
+  "evidence": [
+   "SQL injection in username",
+   "invalid filter level=low",
+   "audit rows never contain passwords or secrets",
+   "nothing outside public/",
+   "the report contains no email",
+   "CSV cells that start like a spreadsheet formula",
+   "secrets never reach the audit log"
+  ],
+  "screenshots": []
+ }
+]
